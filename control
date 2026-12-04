@@ -1,0 +1,9 @@
+Package: com.pubg.krmobile
+Name: ImGui Overlay
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Description: Generic ImGui (Metal) overlay dylib template
+Maintainer: example
+Author: example
+Section: Tweaks
+Depends: mobilesubstrate
