@@ -16,8 +16,13 @@ jobs:
       - name: Derle (Sadece Dylib)
         run: make
 
+      - name: Dylib'i Ayikla
+        run: |
+          mkdir -p output
+          cp .theos/obj/arm64e/ImGuiOverlay.dylib output/ 2>/dev/null || cp .theos/obj/arm64/ImGuiOverlay.dylib output/
+
       - name: Dylib yukle
         uses: actions/upload-artifact@v4
         with:
-          name: imgui-overlay-dylib
-          path: .theos/obj
+          name: ImGuiOverlay-dylib
+          path: output/ImGuiOverlay.dylib
