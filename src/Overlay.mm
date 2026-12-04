@@ -19,16 +19,12 @@ static UIWindow *GetActiveWindow(void) {
             UIWindowScene *ws = (UIWindowScene *)scene;
             if (ws.activationState != UISceneActivationStateForegroundActive) continue;
             for (UIWindow *candidate in ws.windows) {
-                if (!candidate.hidden) return candidate;
+                if (candidate.isKeyWindow) return candidate;
             }
             if (ws.windows.count > 0) return ws.windows.firstObject;
         }
     }
-    window = UIApplication.sharedApplication.keyWindow;
-    if (!window && UIApplication.sharedApplication.windows.count > 0) {
-        window = UIApplication.sharedApplication.windows.firstObject;
-    }
-    return window;
+    return nil; // keyWindow kullanmıyoruz, çökme riskini sildik
 }
 
 static CGFloat GetViewScale(MTKView *view) {
