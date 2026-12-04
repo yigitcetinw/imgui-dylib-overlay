@@ -12,7 +12,6 @@
 static bool gMenuVisible = true;
 
 static UIWindow *GetActiveWindow(void) {
-    UIWindow *window = nil;
     if (@available(iOS 13.0, *)) {
         for (UIScene *scene in UIApplication.sharedApplication.connectedScenes) {
             if (![scene isKindOfClass:UIWindowScene.class]) continue;
@@ -24,7 +23,7 @@ static UIWindow *GetActiveWindow(void) {
             if (ws.windows.count > 0) return ws.windows.firstObject;
         }
     }
-    return nil; // keyWindow kullanmıyoruz, çökme riskini sildik
+    return nil; 
 }
 
 static CGFloat GetViewScale(MTKView *view) {
