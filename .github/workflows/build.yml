@@ -13,15 +13,9 @@ jobs:
       - name: Setup Theos
         uses: Randomblock1/theos-action@v1
 
-      - name: Derle
-        run: make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
+      - name: Derle (Sadece Dylib)
+        run: make
 
-      - name: Deb yukle
-        uses: actions/upload-artifact@v4
-        with:
-          name: imgui-overlay-deb
-          path: packages/*.deb
-          
       - name: Dylib yukle
         uses: actions/upload-artifact@v4
         with:
