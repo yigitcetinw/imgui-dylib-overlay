@@ -13,16 +13,11 @@ jobs:
       - name: Setup Theos
         uses: Randomblock1/theos-action@v1
 
-      - name: Derle (Sadece Dylib)
+      - name: Derle
         run: make
 
-      - name: Dylib'i Ayikla
-        run: |
-          mkdir -p output
-          cp .theos/obj/arm64e/ImGuiOverlay.dylib output/ 2>/dev/null || cp .theos/obj/arm64/ImGuiOverlay.dylib output/
-
-      - name: Dylib yukle
+      - name: Tum Derlenen Dosyalari Yukle
         uses: actions/upload-artifact@v4
         with:
-          name: ImGuiOverlay-dylib
-          path: output/ImGuiOverlay.dylib
+          name: ImGuiOverlay-Derlenmis-Dosyalar
+          path: .theos/obj
